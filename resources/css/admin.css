@@ -1,0 +1,5 @@
+/* The admin panel's CSS. Bootstrap itself comes from the template's styles.css,
+   which layouts/admin.blade.php loads, so it is not imported here. */
+@import 'bootstrap-icons/font/bootstrap-icons.min.css';
+
+/* Your own styles go below */
