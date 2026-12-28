@@ -1,5 +1,7 @@
 import { Link, router } from "@inertiajs/react";
 import { useState } from "react";
+import Header from "../components/shop/Header";
+import ProductCard from "../components/shop/ProductCard";
 import ShopLayout from "../layouts/ShopLayout";
 
 export default function Home({ products, categories, filters }) {
@@ -20,7 +22,10 @@ export default function Home({ products, categories, filters }) {
         router.get("/", filled, { preserveState: true });
     };
     return (
-        <ShopLayout title="Products">
+        <ShopLayout
+            title="Products"
+            header={<Header title="Shop in style" subtitle="Good things for your home" />}
+        >
             <form className="row g-2 mb-4" onSubmit={submit}>
                 <div className="col-md-3">
                     <input
@@ -86,7 +91,7 @@ export default function Home({ products, categories, filters }) {
                     </select>
                 </div>
                 <div className="col-md-3 d-flex gap-2">
-                    <button className="btn btn-primary flex-grow-1">
+                    <button className="btn btn-dark flex-grow-1">
                         Filter
                     </button>
                     <a className="btn btn-outline-secondary" href="/">
@@ -97,55 +102,11 @@ export default function Home({ products, categories, filters }) {
             {products.data.length === 0 && (
                 <p>No products found. Try fewer filters.</p>
             )}
-            <div className="row g-4">
+            {/* The template's product grid: 2 cards in a row on a phone, 3 on a tablet,
+                4 on a wide screen */}
+            <div className="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4">
                 {products.data.map((product) => (
-                    <div className="col-6 col-md-4 col-lg-3" key={product.id}>
-                        <div className="card h-100">
-                            {product.image_url ? (
-                                <img
-                                    className="card-img-top product-img"
-                                    src={product.image_url}
-                                    alt={product.name}
-                                />
-                            ) : (
-                                <div
-                                    className="product-img bg-light d-flex align-items-center justify-content-center"
-                                >
-                                    <i className="bi bi-image fs-1 text-secondary"></i>
-                                </div>
-                            )}
-                            <div className="card-body d-flex flex-column">
-                                <small className="text-secondary">
-                                    {product.category.name}
-                                </small>
-                                <Link
-                                    className="fw-semibold"
-                                    href={`/products/${product.id}`}
-                                >
-                                    {product.name}
-                                </Link>
-
-                                <div className="mb-3">৳{product.price}</div>
-                                <button
-                                    className="btn btn-primary mt-auto"
-                                    disabled={product.stock === 0}
-                                    onClick={() =>
-                                        router.post(
-                                            `/cart/${product.id}`,
-                                            { quantity: 1 },
-                                            {
-                                                preserveScroll: true,
-                                            },
-                                        )
-                                    }
-                                >
-                                    {product.stock === 0
-                                        ? "Out of stock"
-                                        : "Add to cart"}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                    <ProductCard key={product.id} product={product} />
                 ))}
             </div>
             <div className="d-flex justify-content-between mt-4">

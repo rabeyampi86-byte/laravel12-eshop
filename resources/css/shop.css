@@ -1,0 +1,9 @@
+/* The shop's CSS. Bootstrap itself comes from the template's styles.css,
+   which app.blade.php loads, so it is not imported here. */
+@import 'bootstrap-icons/font/bootstrap-icons.min.css';
+
+/* Your own styles go below */
+.product-img {
+    height: 200px;
+    object-fit: cover;
+}

@@ -38,6 +38,17 @@ class ShopController extends Controller
     }
     public function show(Product $product)
     {
-        return Inertia::render('ProductShow', ['product' => $product->load('category')]);
+        // Up to four other products from the same category, for "Related products"
+        $related = Product::with('category')
+            ->where('category_id', $product->category_id)
+            ->whereKeyNot($product->id)
+            ->inRandomOrder()
+            ->limit(4)
+            ->get();
+
+        return Inertia::render('ProductShow', [
+            'product' => $product->load('category'),
+            'related' => $related,
+        ]);
     }
 }

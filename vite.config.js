@@ -5,9 +5,11 @@ import inertia from '@inertiajs/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 
-                'resources/js/app.jsx', 
-                'resources/js/admin.js'
+            input: [
+                'resources/css/app.css', // admin panel
+                'resources/css/shop.css', // shop (React pages)
+                'resources/js/app.jsx',
+                'resources/js/admin.js',
             ],
             refresh: true,
         }),
