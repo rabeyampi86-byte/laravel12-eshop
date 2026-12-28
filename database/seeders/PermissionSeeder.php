@@ -16,8 +16,11 @@ class PermissionSeeder extends Seeder
     {
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
+        $new = [];
         foreach (Permissions::names() as $name) {
-            Permission::firstOrCreate(['name' => $name]);
+            if (Permission::firstOrCreate(['name' => $name])->wasRecentlyCreated) {
+                $new[] = $name;
+            }
         }
 
         foreach (['admin', 'staff', 'customer', 'delivery'] as $name) {
@@ -31,7 +34,12 @@ class PermissionSeeder extends Seeder
         // Roles page are kept, because this only runs while staff have none.
         $staff = Role::findByName('staff');
         if ($staff->permissions()->doesntExist()) {
-            $staff->syncPermissions(['manage products', 'manage orders']);
+            $staff->syncPermissions(['manage products', 'manage orders', 'manage posts']);
+        }
+        // Staff also get Posts, once, when that permission is new. If the admin
+        // takes it away on the Roles page later, running this again does not give it back.
+        if (in_array('manage posts', $new)) {
+            $staff->givePermissionTo('manage posts');
         }
 
         // Delivery people see only their own deliveries (chapter 14)

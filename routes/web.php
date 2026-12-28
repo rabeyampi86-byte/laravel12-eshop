@@ -67,6 +67,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', Permissions::any()])
         Route::resource('roles', Admin\RoleController::class)
             ->only('index', 'store', 'update', 'destroy')
             ->middleware('permission:manage roles');
+        Route::resource('posts', Admin\PostController::class)
+            ->only('index', 'store', 'update', 'destroy')
+            ->middleware('permission:manage posts');
 
         // Delivery times, delivery staff and reports
         Route::resource('delivery-slots', Admin\DeliverySlotController::class)

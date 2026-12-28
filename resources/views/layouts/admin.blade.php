@@ -60,6 +60,14 @@
                         <i class="bi bi-clock"></i> Delivery times
                     </a>
                 @endcan
+                @can('manage posts')
+                    <a href="{{ route('admin.posts.index') }}" @class([
+                        'nav-link text-white',
+                        'active' => request()->routeIs('admin.posts.*'),
+                    ])>
+                        <i class="bi bi-newspaper"></i> Posts
+                    </a>
+                @endcan
                 @can('manage categories')
                     <a href="{{ route('admin.categories.index') }}" @class([
                         'nav-link text-white',

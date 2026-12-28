@@ -16,6 +16,7 @@ class Permissions
         'manage delivery' => 'Delivery times and staff',
         'deliver orders' => 'My deliveries',
         'view reports' => 'Reports',
+        'manage posts' => 'Posts',
     ];
 
     // These roles cannot be changed or deleted: admin always has every permission,
