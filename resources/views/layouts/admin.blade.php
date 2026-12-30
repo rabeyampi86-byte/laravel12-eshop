@@ -20,12 +20,48 @@
             @include('layouts.parts.sidenav')
         </div>
         <div id="layoutSidenav_content">
-            @yield('main')
+
+            <main>
+                <div class="container-fluid px-4">
+
+                    {{-- Page Title --}}
+                    <h1 class="mt-4">@yield('title')</h1>
+
+                    {{-- Success Message --}}
+                    @if(session('success'))
+                    <div class="alert alert-success alert-dismissible fade show mt-3">
+                        {{ session('success') }}
+                        <button type="button" class="btn-close"
+                            data-bs-dismiss="alert"></button>
+                    </div>
+                    @endif
+
+                    {{-- Error Message --}}
+                    @if(session('error'))
+                    <div class="alert alert-danger mt-3">
+                        {{ session('error') }}
+                    </div>
+                    @endif
+
+                    {{-- Validation Errors --}}
+                    @if($errors->any())
+                    <div class="alert alert-danger mt-3">
+                        {{ $errors->first() }}
+                    </div>
+                    @endif
+
+                    {{-- Main Page Content --}}
+                    @yield('content')
+
+                </div>
+            </main>
+
             @include('layouts.parts.footer')
+
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-    <script src="{{asset('admim_template/js/scripts.js')}}"></script>
+    <script src="{{ asset('admim_template/js/scripts.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js" crossorigin="anonymous"></script>
     <script src="{{asset('admin_template/js/datatables-simple-demo.js')}}"></script>

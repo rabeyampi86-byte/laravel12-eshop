@@ -1,73 +1,157 @@
+
 <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+
     <div class="sb-sidenav-menu">
         <div class="nav">
+
+            {{-- Dashboard --}}
             <div class="sb-sidenav-menu-heading">Core</div>
-            <a class="nav-link" href="{{ route('admin.dashboard') }}">
-                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+
+            <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
+               href="{{ route('admin.dashboard') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
                 Dashboard
             </a>
-            <div class="sb-sidenav-menu-heading">Interface</div>
-            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
-                <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
-                Layouts
-                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-            </a>
-            <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
-                <nav class="sb-sidenav-menu-nested nav">
-                    <a class="nav-link" href="layout-static.html">Static Navigation</a>
-                    <a class="nav-link" href="layout-sidenav-light.html">Light Sidenav</a>
-                </nav>
-            </div>
-            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
-                <div class="sb-nav-link-icon"><i class="fas fa-book-open"></i></div>
-                Pages
-                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-            </a>
-            <div class="collapse" id="collapsePages" aria-labelledby="headingTwo" data-bs-parent="#sidenavAccordion">
-                <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionPages">
-                    <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseAuth" aria-expanded="false" aria-controls="pagesCollapseAuth">
-                        Authentication
-                        <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                    </a>
-                    <div class="collapse" id="pagesCollapseAuth" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
-                        <nav class="sb-sidenav-menu-nested nav">
-                            <a class="nav-link" href="login.html">Login</a>
-                            <a class="nav-link" href="register.html">Register</a>
-                            <a class="nav-link" href="password.html">Forgot Password</a>
-                        </nav>
-                    </div>
-                    <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseError" aria-expanded="false" aria-controls="pagesCollapseError">
-                        Error
-                        <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                    </a>
-                    <div class="collapse" id="pagesCollapseError" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
-                        <nav class="sb-sidenav-menu-nested nav">
-                            <a class="nav-link" href="401.html">401 Page</a>
-                            <a class="nav-link" href="404.html">404 Page</a>
-                            <a class="nav-link" href="500.html">500 Page</a>
-                        </nav>
-                    </div>
-                </nav>
-            </div>
-            <div class="sb-sidenav-menu-heading">Addons</div>
-            <a class="nav-link" href="Charts.html">
-                <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
-                Charts
-            </a>
-             @can('manage orders')
-            <a class="nav-link" href="{{ route('admin.orders.index') }}">
-                <div class="sb-nav-link-icon"><i class="fas fa-receipt"></i></div>
-                Oders
+
+
+            {{-- Management --}}
+            <div class="sb-sidenav-menu-heading">Management</div>
+
+            @can('manage products')
+            <a class="nav-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}"
+               href="{{ route('admin.products.index') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-box"></i>
+                </div>
+                Products
             </a>
             @endcan
-            <a class="nav-link" href="tables.html">
-                <div class="sb-nav-link-icon"><i class="fas fa-table"></i></div>
-                Tables
+
+
+            @can('manage orders')
+            <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"
+               href="{{ route('admin.orders.index') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-receipt"></i>
+                </div>
+                Orders
             </a>
+            @endcan
+
+
+            @can('deliver orders')
+            <a class="nav-link {{ request()->routeIs('admin.deliveries.*') ? 'active' : '' }}"
+               href="{{ route('admin.deliveries.index') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-bicycle"></i>
+                </div>
+                My Deliveries
+            </a>
+            @endcan
+
+
+            @can('manage delivery')
+            <a class="nav-link {{ request()->routeIs('admin.delivery-slots.*') ? 'active' : '' }}"
+               href="{{ route('admin.delivery-slots.index') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                Delivery Times
+            </a>
+            @endcan
+
+
+            {{-- Store Settings --}}
+            <div class="sb-sidenav-menu-heading">Store Settings</div>
+
+            @can('manage categories')
+            <a class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}"
+               href="{{ route('admin.categories.index') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                Categories
+            </a>
+            @endcan
+
+
+            @can('manage coupons')
+            <a class="nav-link {{ request()->routeIs('admin.coupons.*') ? 'active' : '' }}"
+               href="{{ route('admin.coupons.index') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                Coupons
+            </a>
+            @endcan
+
+
+            @can('manage shipping')
+            <a class="nav-link {{ request()->routeIs('admin.shipping.*') ? 'active' : '' }}"
+               href="{{ route('admin.shipping.index') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                Shipping
+            </a>
+            @endcan
+
+
+            {{-- Users and Permissions --}}
+            <div class="sb-sidenav-menu-heading">Administration</div>
+
+            @can('manage users')
+            <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
+               href="{{ route('admin.users.index') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                Users
+            </a>
+            @endcan
+
+
+            @can('manage roles')
+            <a class="nav-link {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}"
+               href="{{ route('admin.roles.index') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                Roles
+            </a>
+            @endcan
+
+
+            @can('view reports')
+            <a class="nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}"
+               href="{{ route('admin.reports.index') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                Reports
+            </a>
+            @endcan
+
+
+            @can('manage posts')
+            <a class="nav-link {{ request()->routeIs('admin.posts.*') ? 'active' : '' }}"
+               href="{{ route('admin.posts.index') }}">
+                <div class="sb-nav-link-icon">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                Posts
+            </a>
+            @endcan
+
         </div>
     </div>
+
+    {{-- Sidebar Footer --}}
     <div class="sb-sidenav-footer">
         <div class="small">Logged in as:</div>
-        Start Bootstrap
+        {{ auth()->user()->name ?? 'Administrator' }}
     </div>
+
 </nav>
